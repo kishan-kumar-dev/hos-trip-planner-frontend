@@ -1,70 +1,164 @@
-# Getting Started with Create React App
+---
+# Frontend — HOS Trip Planner (React)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is the frontend application for the **Hours of Service (HOS) Trip Planner**.
+It allows users to plan trips by selecting current, pickup, and dropoff locations, visualize routes on a map, and calculate driving/rest hours using a Django REST backend.
+---
 
-## Available Scripts
+## 🛠 Tech Stack
 
-In the project directory, you can run:
+- **React**
+- **React Leaflet**
+- **OpenStreetMap**
+- **OSRM (Open Source Routing Machine)**
+- **JavaScript (ES6+)**
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 📁 Project Structure
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```
+frontend/
+│
+├── public/
+│   └── index.html
+│
+├── src/
+│   ├── App.js
+│   ├── index.js
+│   └── index.css
+│
+├── .env
+├── .gitignore
+├── package.json
+└── README.md
+```
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Setup Instructions (Local)
 
-### `npm run build`
+### 1️⃣ Install dependencies
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2️⃣ Create environment file
 
-### `npm run eject`
+Create a file named `.env` in the `frontend/` folder:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```env
+REACT_APP_API_BASE_URL=http://127.0.0.1:8000
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+> ⚠️ Restart the dev server after editing `.env`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 3️⃣ Start development server
 
-## Learn More
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Frontend will be available at:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+http://localhost:3000
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🔗 Backend Dependency
 
-### Analyzing the Bundle Size
+This frontend depends on the Django backend running at:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```
+http://127.0.0.1:8000
+```
 
-### Making a Progressive Web App
+Make sure the backend API endpoint is available:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```
+POST /api/calculate/
+```
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🗺 Features
 
-### Deployment
+- Location search using **OpenStreetMap Nominatim**
+- Route calculation using **OSRM**
+- Interactive map display with **Leaflet**
+- Distance calculation (miles)
+- Trip time breakdown:
+  - Driving hours
+  - On-duty time
+  - Off-duty time
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+- Visual **ELD-style daily log**
+- Live backend integration
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 📤 API Request Example
+
+Frontend sends the following payload to the backend:
+
+```json
+{
+  "current": "New York",
+  "pickup": "Chicago",
+  "dropoff": "Los Angeles",
+  "miles": 1200.5,
+  "cycle_used": 12
+}
+```
+
+---
+
+## 📥 API Response Example
+
+```json
+{
+  "current": "New York",
+  "pickup": "Chicago",
+  "dropoff": "Los Angeles",
+  "miles": 1200.5,
+  "driving_hours": 20,
+  "rest_hours": 1,
+  "total_hours": 21,
+  "cycle_used": 12
+}
+```
+
+---
+
+## 🌐 External Services Used
+
+- **OpenStreetMap Nominatim** — Geocoding
+- **OSRM Public API** — Route & distance calculation
+
+> These services are used for demo/assessment purposes only.
+
+---
+
+## 📌 Notes
+
+- No authentication required
+- Designed for **demo / assessment use**
+- Styling kept minimal to focus on logic
+- Backend must be running before calculations
+
+---
+
+## 👤 Author
+
+**Kishan Kumar**
+Full Stack Developer Candidate
+Spotter AI Coding Assessment
+
+---
